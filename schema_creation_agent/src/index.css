@@ -1,0 +1,87 @@
+/* src/index.css */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono&display=swap');
+
+:root {
+  --primary-green: #4CAF50; /* A vibrant green from the screenshots */
+  --light-green: #E8F5E9; /* Lighter green for accents */
+  --dark-blue-bg: #1A202C; /* Dark background from login screen */
+  --text-color-dark: #333;
+  --text-color-light: #f0f0f0;
+  --border-color: #ddd;
+  --input-bg: #fff;
+  --input-border: #ccc;
+  --button-gradient-start: #4CAF50;
+  --button-gradient-end: #66BB6A; /* A lighter green for gradient effect */
+  --card-bg: #ffffff;
+  --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f0f2f5;
+  color: var(--text-color-dark);
+  min-height: 100vh; /* Ensure body takes full viewport height */
+}
+
+#root {
+  display: flex; /* Helps ensure #root fills height and can manage flex children */
+  flex-direction: column;
+  min-height: 100vh; /* Ensure #root takes full viewport height */
+}
+
+/* General button styling */
+button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+  color: white;
+  background: linear-gradient(90deg, var(--button-gradient-start) 0%, var(--button-gradient-end) 100%);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+button:hover:not(:disabled) {
+  opacity: 0.9;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none; /* Disable shadow for disabled buttons */
+}
+
+/* Input field styling */
+input[type="text"],
+input[type="password"],
+textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  font-size: 1rem;
+  box-sizing: border-box; /* Include padding in width */
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary-green);
+  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+}
+
+/* Card basic styling */
+.card {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 25px;
+  margin-bottom: 20px;
+}

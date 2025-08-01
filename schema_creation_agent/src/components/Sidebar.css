@@ -1,0 +1,140 @@
+/* src/components/Sidebar.css */
+.sidebar {
+  width: 250px; /* Should be fixed width */
+  background-color: var(--card-bg);
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  box-sizing: border-box;
+  position: fixed; /* Crucial for fixed sidebar */
+  height: 100vh;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  color: var(--text-color-dark);
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  padding: 0 20px 30px 20px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 20px;
+}
+
+.sidebar-logo {
+  width: 40px;
+  height: 40px;
+  background-color: var(--primary-green);
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+  margin-right: 15px;
+}
+
+.sidebar-app-name {
+  display: flex;
+  flex-direction: column;
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.sidebar-app-name span {
+  font-size: 0.8rem;
+  color: #777;
+  margin-top: 2px;
+}
+
+.sidebar-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-nav li {
+  margin-bottom: 5px;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  text-decoration: none;
+  color: var(--text-color-dark);
+  font-weight: 500;
+  border-left: 5px solid transparent;
+  transition: all 0.2s ease;
+  gap: 10px;
+}
+
+.sidebar-nav a svg {
+  font-size: 1.3em;
+  color: #666;
+}
+
+.sidebar-nav a:hover {
+  background-color: var(--light-green);
+  border-left-color: var(--primary-green);
+  color: var(--primary-green);
+}
+
+.sidebar-nav a.active {
+  background-color: var(--light-green);
+  border-left-color: var(--primary-green);
+  color: var(--primary-green);
+  font-weight: 600;
+}
+
+.sidebar-nav a.active svg {
+  color: var(--primary-green);
+}
+
+.sidebar-footer {
+  margin-top: auto; /* Pushes the footer to the bottom */
+  padding: 20px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.sidebar-user .user-avatar {
+  width: 35px;
+  height: 35px;
+  background-color: var(--primary-green);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.sidebar-logout-btn {
+  width: 100%;
+  background-color: #f44336; /* Red for logout button */
+  background: linear-gradient(90deg, #f44336 0%, #e57373 100%);
+  padding: 10px;
+  font-size: 0.9rem;
+  box-shadow: none; /* No shadow for logout btn */
+}
+
+.sidebar-logout-btn:hover {
+  background-color: #e57373;
+  opacity: 1; /* Override default button opacity on hover */
+}

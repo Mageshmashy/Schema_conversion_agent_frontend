@@ -1,0 +1,249 @@
+/* src/pages/ConversionResultsPage/ConversionResultsPage.css */
+
+.results-container {
+  display: flex; /* This is crucial for sidebar + main content layout */
+  min-height: 100vh;
+  background-color: #f0f2f5;
+}
+
+.results-container .main-content {
+  flex-grow: 1;
+  padding: 30px;
+  margin-left: 250px; /* Offset for the fixed sidebar */
+  /* Ensure content is laid out vertically */
+  display: flex;
+  flex-direction: column;
+}
+
+.results-header {
+  margin-bottom: 30px;
+}
+
+.results-header h1 {
+  font-size: 2rem;
+  color: var(--text-color-dark);
+  margin: 0;
+  font-weight: 600;
+}
+
+.conversion-summary-section {
+  background-color: var(--card-bg);
+  padding: 25px;
+  margin-bottom: 30px;
+}
+
+.conversion-summary-section .section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  color: var(--primary-green);
+}
+
+.conversion-summary-section .section-header svg {
+  font-size: 1.8em;
+}
+
+.conversion-summary-section .section-header h2 {
+  font-size: 1.4rem;
+  margin: 0;
+  color: var(--primary-green);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.summary-item {
+  background-color: #F8F9FA; /* Light background for summary items */
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eee;
+}
+
+.summary-item span {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--primary-green);
+  margin-bottom: 5px;
+}
+
+.summary-item p {
+  font-size: 0.95rem;
+  color: #555;
+  margin: 0;
+}
+
+.validation-score {
+  border-top: 1px solid var(--border-color);
+  padding-top: 25px;
+}
+
+.validation-score h3 {
+  font-size: 1.2rem;
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: var(--text-color-dark);
+}
+
+.score-bar {
+  width: 100%;
+  height: 25px;
+  background-color: #e0e0e0;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+.score-fill {
+  height: 100%;
+  background-color: var(--primary-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 12px;
+}
+
+.validation-details p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.validation-details p svg {
+  color: var(--primary-green);
+  font-size: 1.1em;
+}
+
+
+.results-actions-and-ddl {
+  display: flex; /* This creates the side-by-side layout for quick actions and DDL */
+  gap: 30px;
+  margin-bottom: 30px;
+  flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+.quick-actions, .conversion-time-panel {
+  flex: none; /* Do not grow */
+  width: 280px; /* Fixed width for quick actions and conversion time */
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 25px;
+}
+
+.quick-actions h3, .conversion-time-panel h3, .generated-ddl-panel h3 {
+  font-size: 1.2rem;
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: var(--text-color-dark);
+}
+
+.quick-actions button {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  font-size: 0.95rem;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: 1px solid var(--input-border);
+  color: var(--text-color-dark);
+  box-shadow: none;
+  border-radius: 8px;
+}
+
+.quick-actions button svg {
+  font-size: 1.2em;
+  color: var(--primary-green);
+}
+
+.quick-actions button:hover {
+  background-color: var(--light-green);
+  border-color: var(--primary-green);
+  color: var(--primary-green);
+}
+
+.quick-actions button:last-child {
+  margin-bottom: 0;
+}
+
+.conversion-time-panel .time-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--primary-green);
+  margin: 0 0 5px 0;
+  text-align: center;
+}
+
+.conversion-time-panel .total-processing {
+  font-size: 0.9rem;
+  color: #777;
+  margin: 0;
+  text-align: center;
+}
+
+.generated-ddl-panel {
+  flex-grow: 1; /* Takes remaining space */
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ddl-code-block {
+  flex-grow: 1;
+  background-color: #333;
+  color: #f0f0f0;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.9rem;
+  padding: 20px;
+  border-radius: 8px;
+  overflow: auto; /* For scrollable code */
+  margin-bottom: 20px;
+}
+
+.ddl-code-block pre {
+  margin: 0;
+  white-space: pre-wrap; /* Preserve formatting but wrap lines */
+  word-wrap: break-word; /* Break long words */
+}
+
+.ddl-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 15px;
+}
+
+.ddl-actions button {
+  padding: 8px 15px;
+  font-size: 0.9rem;
+  background: none;
+  color: var(--primary-green);
+  border: 1px solid var(--primary-green);
+  box-shadow: none;
+  border-radius: 8px;
+}
+
+.ddl-actions button:hover {
+  background-color: var(--primary-green);
+  color: white;
+}

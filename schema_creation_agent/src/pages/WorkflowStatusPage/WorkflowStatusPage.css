@@ -1,0 +1,288 @@
+/* src/pages/WorkflowStatusPage/WorkflowStatusPage.css */
+
+.workflow-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f0f2f5; /* Light background for the main content area */
+}
+
+.workflow-container .main-content {
+  flex-grow: 1;
+  padding: 30px;
+  margin-left: 250px; /* Offset for the fixed sidebar */
+}
+
+.workflow-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.workflow-header h1 {
+  font-size: 1.8rem;
+  color: #333;
+  margin: 0;
+  font-weight: 600;
+}
+
+.workflow-actions {
+  display: flex;
+  gap: 15px;
+}
+
+.download-all-btn, .logout-btn {
+  padding: 8px 15px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  color: var(--text-color-dark); /* Default text color */
+  border: 1px solid var(--border-color);
+  background-color: var(--card-bg); /* White background */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.download-all-btn:hover, .logout-btn:hover {
+  background-color: #e0e0e0;
+}
+
+.logout-btn {
+  background-color: #f44336; /* Red for logout */
+  color: white;
+  border-color: #d32f2f;
+}
+
+.logout-btn:hover {
+  background-color: #d32f2f;
+}
+
+.workflow-layout {
+  display: flex;
+  gap: 30px;
+}
+
+.generated-code-panel, .workflow-status-panel {
+  flex: 1;
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+}
+
+.generated-code-panel h2, .workflow-status-panel h2 {
+  font-size: 1.4rem;
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: var(--text-color-dark);
+}
+
+.generated-code-panel {
+  min-height: 400px; /* Ensures enough space for placeholder */
+  width: 60%; /* Adjust width as needed */
+}
+
+.generated-code-panel .code-content {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #333; /* Dark background for code preview */
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.generated-code-panel .no-file-selected {
+  color: #bbb;
+  font-style: italic;
+}
+
+.generated-code-panel .code-actions {
+  display: flex;
+  gap: 10px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 15px;
+}
+
+.generated-code-panel .code-actions button {
+  background: none;
+  color: var(--primary-green);
+  border: 1px solid var(--primary-green);
+  padding: 8px 15px;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  box-shadow: none;
+  transition: all 0.2s ease;
+}
+
+.generated-code-panel .code-actions button:hover {
+  background-color: var(--primary-green);
+  color: white;
+}
+
+.generated-code-panel .code-actions input {
+  flex-grow: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+
+/* Workflow Status Panel */
+.workflow-status-panel {
+  min-width: 400px; /* Adjust width as needed */
+}
+
+.status-item {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 20px;
+}
+
+.status-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.status-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  flex-shrink: 0; /* Prevent icon from shrinking */
+}
+
+.status-icon svg {
+  color: white;
+  font-size: 1.5em;
+}
+
+.status-icon.status-completed {
+  background-color: var(--primary-green);
+}
+
+.status-icon.status-in-progress {
+  background-color: #FFC107; /* Amber for in progress */
+}
+
+.status-icon.status-pending {
+  background-color: #B0BEC5; /* Grey for pending */
+}
+
+
+.status-details {
+  flex-grow: 1;
+}
+
+.status-title {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--text-color-dark);
+  margin-right: 5px;
+}
+
+.status-text {
+  font-weight: 500;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.status-description {
+  font-size: 0.9rem;
+  color: #777;
+  margin-top: 5px;
+  margin-bottom: 8px;
+}
+
+.estimated-time {
+  font-size: 0.85rem;
+  color: #555;
+  font-style: italic;
+  margin-bottom: 10px;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 8px;
+  background-color: #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background-color: var(--primary-green);
+  border-radius: 4px;
+  transition: width 0.5s ease-out;
+}
+
+.progress-bar.full-width {
+  width: 100%;
+  background-color: var(--primary-green);
+}
+
+.progress-bar.in-progress-fill {
+  width: 50%; /* Just a visual indicator for "in-progress" */
+  background-color: #FFC107; /* Amber */
+  animation: loading-bar 2s infinite linear;
+}
+
+@keyframes loading-bar {
+  0% { width: 0%; }
+  50% { width: 75%; }
+  100% { width: 0%; }
+}
+
+
+.workflow-nav-buttons {
+  display: flex;
+  justify-content: flex-end; /* Align to right */
+  gap: 15px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+.workflow-nav-buttons button {
+  padding: 10px 25px;
+  font-size: 1rem;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.workflow-nav-buttons .prev-btn {
+  background: none;
+  color: #777;
+  border: 1px solid #bbb;
+  box-shadow: none;
+}
+
+.workflow-nav-buttons .prev-btn:hover {
+  background-color: #e0e0e0;
+}
+
+.workflow-nav-buttons .save-btn {
+  background: linear-gradient(90deg, #607d8b 0%, #78909c 100%); /* Blue-grey for Next/Save */
+  color: white;
+}
+
+.workflow-nav-buttons .save-btn:disabled {
+  background: #B0BEC5;
+  box-shadow: none;
+  cursor: not-allowed;
+}
